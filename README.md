@@ -6,6 +6,24 @@ A `CODE_REVIEW` job is the seam for a future model. No paid API is called.
 
 Website: https://imrandev.bd
 
+## Features
+
+- **Queue.** Creating a review inserts a Job row with type CODE_REVIEW. Run it from the review page, from the admin jobs screen, or with npm run jobs. Failed jobs can be retried. The payload is the review id. The worker does not shell out to the snippet.
+- **Roles.** ADMIN, STAFF, and USER live in the database with permissions. Staff can run the desk, edit content, and manage jobs. Staff cannot edit roles or delete users. Those two actions check the role name on the server, not only the button.
+- **Feature flag.** rulesEnabled is a Setting. When it is false, the worker still completes the job, clears findings, and records that the runner was off. Turn it back on and the next run writes findings again.
+- **Export.** Staff and admins can download findings as CSV from the findings desk. Cells that start with a formula character are prefixed so a spreadsheet does not execute them.
+- **What it does.** The product is the review record: findings, a draft diff, a decision, and the job that produced them.
+- **Patch waiting on Quiet ledger write.** The draft diff is ready. Accept or reject it. The snippet will stay as pasted.
+- **Welcome to the desk.** Queue a snippet, run the review, and decide on the patch.
+- **New note from Northwind.** A contact message is waiting in the inbox.
+- **Hardcoded secrets.** Flags assigned passwords, API keys, private-key headers, and known token shapes such as sk_live, ghp_, and AKIA keys.
+- **console.log.** Flags console.log calls left in the snippet. The draft patch drops whole-line calls.
+- **Explicit any.** Flags TypeScript any in annotations, assertions, and simple generics. The draft patch rewrites them to unknown.
+- **Empty catch.** Flags a catch block whose body is empty or only comments, and a Python except block that only passes. The draft patch rethrows.
+- **TODO left in code.** Flags TODO notes in comments so they do not ship as someone else's memory.
+- **Long functions.** Flags functions longer than the desk limit (30 lines unless settings change it).
+- **Missing null checks.** Flags property access on values assigned null, None, or nil, immediate use of find or querySelector, and non-null assertions.
+
 ## Windows install
 
 Requirements: Node.js 20 or newer, npm, and a terminal in this folder.
